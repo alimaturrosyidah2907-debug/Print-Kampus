@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Check, Edit3, Plus, Power, Trash2, X } from 'lucide-react';
 import type { PrintServiceItem, ServiceCategory } from '../types/printkampus';
 import { formatRupiah } from '../utils/pricing';
+import { PrintTypeIcon } from './BrandMark';
 
 const CATEGORY_TABS: { id: 'all' | ServiceCategory; label: string }[] = [
   { id: 'all', label: 'Semua' },
@@ -232,13 +233,14 @@ export const KatalogTarif: React.FC<KatalogTarifProps> = ({
             key={cat.id}
             type="button"
             onClick={() => setCategoryFilter(cat.id)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${
               categoryFilter === cat.id
                 ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            {cat.label}
+            {cat.id !== 'all' && <PrintTypeIcon iconType={cat.id} className="w-3.5 h-3.5" />}
+            <span>{cat.label}</span>
           </button>
         ))}
       </div>
@@ -266,8 +268,9 @@ export const KatalogTarif: React.FC<KatalogTarifProps> = ({
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-mono-num text-slate-500 dark:text-slate-400">
-                      {item.code} · {item.category}
+                    <span className="font-mono-num text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
+                      <PrintTypeIcon iconType={item.category} className="w-3.5 h-3.5" />
+                      <span>{item.code} · {item.category}</span>
                     </span>
                     <span
                       className={`font-bold ${

@@ -49,6 +49,7 @@ export interface PrintStudioCanvasProps {
   paused?: boolean;
   isDark: boolean;
   onQuickOrder?: (mode: PrintFinishMode) => void;
+  heightClass?: string;
 }
 
 export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
@@ -57,6 +58,7 @@ export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
   paused = false,
   isDark,
   onQuickOrder,
+  heightClass = 'h-[360px] sm:h-[420px] lg:h-[460px]',
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [preset, setPreset] = useState<CameraPreset>('overview');
@@ -509,7 +511,7 @@ export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
       className={
         cinemaMode
           ? 'fixed inset-0 z-50 bg-slate-950 flex flex-col'
-          : 'relative w-full h-[400px] sm:h-[440px] lg:h-[480px] rounded-2xl overflow-hidden border border-slate-800 bg-slate-950'
+          : `relative w-full ${heightClass} rounded-2xl overflow-hidden border border-slate-800 bg-slate-950`
       }
       data-testid="print-studio-3d-wrapper"
     >
@@ -530,22 +532,23 @@ export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
         </div>
       )}
 
-      {/* Top-left minimal spec overlay (solid rgba surface, zero backdrop-blur) */}
+      {/* Top-left compact interaction hint / selected subject spec */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-start justify-between gap-2 sm:gap-4">
-        <div className="pointer-events-auto rounded-xl bg-slate-900/92 border border-indigo-500/30 px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 text-slate-100 max-w-[205px] sm:max-w-sm">
-          <p className="hidden sm:block text-xs font-medium text-indigo-400">
-            Studio 3D Interaktif · Seret untuk Putar
-          </p>
-          <p className="text-xs sm:text-sm font-semibold text-white truncate">
-            {selectedSubject && subjectLabels[selectedSubject]
-              ? subjectLabels[selectedSubject].title
-              : 'PRINT KAMPUS'}
-          </p>
-          <p className="hidden sm:block text-xs text-slate-300 mt-0.5 leading-snug">
-            {selectedSubject && subjectLabels[selectedSubject]
-              ? subjectLabels[selectedSubject].subtitle
-              : 'Klik printer, dokumen, atau maskot untuk fokus kamera.'}
-          </p>
+        <div className="pointer-events-auto rounded-xl bg-slate-900/90 border border-sky-500/30 px-3 py-1.5 sm:px-3.5 sm:py-2 text-slate-100 max-w-[230px] sm:max-w-xs">
+          {selectedSubject && subjectLabels[selectedSubject] ? (
+            <>
+              <p className="text-xs font-semibold text-white truncate">
+                {subjectLabels[selectedSubject].title}
+              </p>
+              <p className="hidden sm:block text-[11px] text-slate-300 mt-0.5 leading-snug">
+                {subjectLabels[selectedSubject].subtitle}
+              </p>
+            </>
+          ) : (
+            <p className="text-[11px] sm:text-xs font-medium text-sky-300 truncate">
+              Seret untuk putar · Klik objek 3D
+            </p>
+          )}
         </div>
 
         <button
@@ -601,7 +604,7 @@ export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
                   }}
                   className={`px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     preset === key
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-sky-600 text-white'
                       : 'text-slate-300 hover:text-white hover:bg-slate-700/70'
                   }`}
                 >
@@ -647,7 +650,7 @@ export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
                   value={exploded}
                   onChange={(e) => setExploded(Number.parseFloat(e.target.value))}
                   aria-label="Eksplosi Komponen 3D"
-                  className="w-14 sm:w-20 accent-indigo-500 cursor-pointer"
+                  className="w-14 sm:w-20 accent-sky-500 cursor-pointer"
                 />
               </label>
 
@@ -679,7 +682,7 @@ export const PrintStudioCanvas: React.FC<PrintStudioCanvasProps> = ({
                 <button
                   type="button"
                   onClick={() => onQuickOrder(finishMode)}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Cetak Preset Ini
                 </button>
